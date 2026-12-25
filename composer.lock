@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "26b3247719cbf4c107e3298dcc812b9a",
+    "content-hash": "e1d66853457c4971fa208ffa51ee3120",
     "packages": [
         {
             "name": "brick/math",
@@ -645,20 +645,20 @@
         },
         {
             "name": "garchicms/garchi-sdk-php",
-            "version": "v1.0.6",
+            "version": "v1.0.7",
             "source": {
                 "type": "git",
                 "url": "https://github.com/garchi040319/garchi-php-sdk.git",
-                "reference": "0061922abfdba11b110dc6fb9f38c57cd1361c3a"
+                "reference": "6e8ec7623e1dc1b4626dbcbcfbbb14d826d1e8cb"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/garchi040319/garchi-php-sdk/zipball/0061922abfdba11b110dc6fb9f38c57cd1361c3a",
-                "reference": "0061922abfdba11b110dc6fb9f38c57cd1361c3a",
+                "url": "https://api.github.com/repos/garchi040319/garchi-php-sdk/zipball/6e8ec7623e1dc1b4626dbcbcfbbb14d826d1e8cb",
+                "reference": "6e8ec7623e1dc1b4626dbcbcfbbb14d826d1e8cb",
                 "shasum": ""
             },
             "require": {
-                "guzzlehttp/guzzle": "^7.9",
+                "guzzlehttp/guzzle": "^7.9 || ^8.0",
                 "php": ">=8.0"
             },
             "require-dev": {
@@ -682,9 +682,9 @@
             "description": "A PHP SDK wrapper for the Garchi CMS API",
             "support": {
                 "issues": "https://github.com/garchi040319/garchi-php-sdk/issues",
-                "source": "https://github.com/garchi040319/garchi-php-sdk/tree/v1.0.6"
+                "source": "https://github.com/garchi040319/garchi-php-sdk/tree/v1.0.7"
             },
-            "time": "2026-11-03T21:17:29+00:00"
+            "time": "2026-12-25T00:54:48+00:00"
         },
         {
             "name": "graham-campbell/result-type",
