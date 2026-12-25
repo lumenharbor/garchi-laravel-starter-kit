@@ -123,4 +123,23 @@ class GarchiPageTest extends TestCase
             ->assertSee('<a href="https://example.com">Good</a>', false)
             ->assertDontSee('evil()', false);
     }
+
+    public static function linkComponents(): array
+    {
+        return [
+            'FeatureCard' => ['FeatureCard', 'link_url', []],
+            'LinkButton' => ['LinkButton', 'href', []],
+            'CTABanner' => ['CTABanner', 'button_url', ['button_label' => 'Go']],
+            'HeroContainer' => ['HeroContainer', 'cta_url', ['cta_label' => 'Go']],
+            'HeroContainer with an image' => ['HeroContainer', 'cta_url', ['cta_label' => 'Go', 'image' => '/a.png']],
+        ];
+    }
+
+    #[DataProvider('linkComponents')]
+    public function test_links_from_the_cms_cannot_run_code(string $name, string $prop, array $props): void
+    {
+        $this->fakeGarchi()->andReturn($this->page($name, [$prop => "java\nscript:evil()"] + $props));
+
+        $this->get('/')->assertOk()->assertDontSee('evil()', false)->assertSee('href="#"', false);
+    }
 }

@@ -50,7 +50,7 @@
 
                 @if($button_label)
                     <div class="flex-shrink-0">
-                        <a href="{{ $button_url }}"
+                        <a href="{{ \App\Helper\SafeUrl::clean($button_url) }}"
                            class="group inline-flex items-center gap-2.5 rounded-full bg-white px-8 py-4 text-sm font-semibold text-slate-900 shadow-lg shadow-white/10 transition-all duration-200 hover:bg-slate-100 hover:shadow-white/20 hover:scale-[1.02]">
                             {{ $button_label }}
                             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true">

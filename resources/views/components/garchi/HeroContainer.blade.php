@@ -53,7 +53,7 @@
 
                 @if($cta_label)
                     <div class="mt-10 flex flex-wrap gap-3">
-                        <a href="{{ $cta_url }}"
+                        <a href="{{ \App\Helper\SafeUrl::clean($cta_url) }}"
                            class="group inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-slate-900 shadow-lg shadow-white/10 transition-all duration-200 hover:bg-slate-100 hover:shadow-white/20 hover:scale-[1.02]">
                             {{ $cta_label }}
                             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true">
@@ -101,7 +101,7 @@
 
             @if($cta_label)
                 <div class="mt-10 flex flex-wrap justify-center gap-3">
-                    <a href="{{ $cta_url }}"
+                    <a href="{{ \App\Helper\SafeUrl::clean($cta_url) }}"
                        class="group inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-slate-900 shadow-lg shadow-white/10 transition-all duration-200 hover:bg-slate-100 hover:scale-[1.02]">
                         {{ $cta_label }}
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true">

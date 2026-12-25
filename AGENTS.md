@@ -59,9 +59,8 @@ your own. In this project that means:
 - Print values with `{{ }}`. Use `{!! !!}` only for HTML that has been through
   `RichTextSanitizer`. `strip_tags` alone is not safe, because it keeps
   attributes such as `onclick`.
-- Blade doesn't block `javascript:` links. When you add a link that takes its
-  address from the CMS, allow only `http`, `https`, `mailto`, `tel` and relative
-  addresses.
+- Blade doesn't block `javascript:` links. Pass every link address from the CMS
+  through `App\Helper\SafeUrl::clean()`.
 - Production shows drafts only when the request has the right preview token. A
   blank or missing token must never match. Don't weaken `mode()` in
   `GarchiController`.
