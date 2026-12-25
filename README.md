@@ -12,16 +12,19 @@ an existing one.
 
 - PHP 8.4+
 - Composer
+- Node.js 20.19+ or 22.12+ (builds the CSS)
 - A free Garchi account — [sign up](https://garchi.co.uk)
 
 ## Quick start
 
 ```bash
-git clone https://github.com/YOUR_ORG/garchi-laravel-starter.git
-cd garchi-laravel-starter
+git clone https://github.com/lumenharbor/garchi-laravel-starter-kit.git
+cd garchi-laravel-starter-kit
 composer install
 cp .env.example .env
 php artisan key:generate
+npm install
+npm run build
 ```
 
 Add your Garchi credentials to `.env`:
@@ -43,7 +46,11 @@ drafts.
 php artisan serve
 ```
 
-Visit `http://localhost:8000` to see the example page rendering live content.
+Visit `http://localhost:8000` to see your home page from Garchi, or `/about` for
+the example page in this kit.
+
+Run `npm run build` again after you change styles or views, or keep `npm run dev`
+running while you work.
 
 
 
@@ -66,9 +73,9 @@ Add the server to your MCP client (Claude Desktop, Claude Code, Cursor):
 }
 ```
 
-Then try: *"Run prerequisites for my Garchi space, then create an about page
-with a hero and three feature sections."* Refresh your Laravel app and it's
-there.
+Then try: *"Run prerequisites for my Garchi space, then create a services
+page with a hero and three feature sections."* Then open `/services` in your
+Laravel app and it's there.
 
 ## Links
 
@@ -79,4 +86,4 @@ there.
 
 ## Licence
 
-MIT
+[MIT](LICENSE)
