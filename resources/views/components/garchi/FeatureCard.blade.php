@@ -7,8 +7,10 @@
 
 @php
     $tag       = $link_url ? 'a' : 'div';
+    // When the whole card is a link, its text can't have links of its own.
+    $descTags  = '<p><br><strong><em><span>'.($link_url ? '' : '<a>');
     $cleanDesc = $description
-        ? app(\App\Helper\RichTextSanitizer::class)->sanitize(strip_tags($description, '<p><br><strong><em><a><span>'))
+        ? app(\App\Helper\RichTextSanitizer::class)->sanitize(strip_tags($description, $descTags))
         : '';
 @endphp
 

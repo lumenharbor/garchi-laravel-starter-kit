@@ -108,7 +108,19 @@ class GarchiPageTest extends TestCase
         $this->get('/')
             ->assertOk()
             ->assertSee('href="https://example.com/a?b=1&amp;c=&quot;2"', false)
-            ->assertSee('<p>Safe</p>', false)
+            ->assertSee('<p>Safe</p>Link', false)
+            ->assertDontSee('evil()', false);
+    }
+
+    public function test_a_feature_card_without_a_link_keeps_safe_links_in_its_description(): void
+    {
+        $this->fakeGarchi()->andReturn($this->page('FeatureCard', [
+            'description' => '<a href="https://example.com">Good</a><a href="javascript:evil()">Bad</a>',
+        ]));
+
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('<a href="https://example.com">Good</a>', false)
             ->assertDontSee('evil()', false);
     }
 }
