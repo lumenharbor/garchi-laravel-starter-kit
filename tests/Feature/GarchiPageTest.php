@@ -24,10 +24,10 @@ class GarchiPageTest extends TestCase
         return $garchi->headless->shouldReceive('getPage')->once();
     }
 
-    private function page(): GarchiPage
+    private function page(string $section = 'RichTextBlock', array $props = ['content' => '<p>Hello</p>']): GarchiPage
     {
         return new GarchiPage(['id' => '1', 'title' => 'Welcome', 'slug' => '/', 'sections' => [
-            ['id' => '1', 'name' => 'RichTextBlock', 'props' => ['content' => '<p>Hello</p>'], 'children' => [], 'order' => 0],
+            ['id' => '1', 'name' => $section, 'props' => $props, 'children' => [], 'order' => 0],
         ]]);
     }
 
@@ -79,5 +79,36 @@ class GarchiPageTest extends TestCase
         ));
 
         $this->get('/')->assertStatus(500);
+    }
+
+    public static function sections(): array
+    {
+        return array_map(fn (string $name) => [$name], [
+            'Container', 'CTABanner', 'FeatureCard', 'FeatureGrid', 'GridLayout', 'HeroContainer',
+            'ImageTextSplit', 'LinkButton', 'MarkdownRenderer', 'RichTextBlock', 'TestimonialBlock',
+        ]);
+    }
+
+    #[DataProvider('sections')]
+    public function test_sections_keep_the_visual_editor_attributes(string $name): void
+    {
+        $this->fakeGarchi()->andReturn($this->page($name, ['data-garchi-section-id' => 'abc"><b>']));
+
+        $this->get('/')->assertOk()->assertSee('data-garchi-section-id="abc&quot;&gt;&lt;b&gt;"', false);
+    }
+
+    public function test_a_feature_card_link_works_and_its_description_is_sanitised(): void
+    {
+        $this->fakeGarchi()->andReturn($this->page('FeatureCard', [
+            'title' => 'Card',
+            'link_url' => 'https://example.com/a?b=1&c="2',
+            'description' => '<p onclick="evil()">Safe</p><a href="javascript:evil()">Link</a>',
+        ]));
+
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('href="https://example.com/a?b=1&amp;c=&quot;2"', false)
+            ->assertSee('<p>Safe</p>', false)
+            ->assertDontSee('evil()', false);
     }
 }

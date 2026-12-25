@@ -7,13 +7,12 @@
 
 @php
     $tag       = $link_url ? 'a' : 'div';
-    $hrefAttr  = $link_url ? "href=\"{$link_url}\"" : '';
     $cleanDesc = $description
-        ? strip_tags($description, '<p><br><strong><em><a><span>')
+        ? app(\App\Helper\RichTextSanitizer::class)->sanitize(strip_tags($description, '<p><br><strong><em><a><span>'))
         : '';
 @endphp
 
-<{{ $tag }} {{ $hrefAttr }} {{ $attributes->merge(['class' => 'group relative flex flex-col rounded-2xl border border-slate-100 bg-white p-7 transition-all duration-300 hover:border-slate-200 hover:shadow-[0_8px_40px_rgba(0,0,0,0.08)] hover:-translate-y-1']) }}>
+<{{ $tag }} @if($link_url) href="{{ $link_url }}" @endif {{ $attributes->merge(['class' => 'group relative flex flex-col rounded-2xl border border-slate-100 bg-white p-7 transition-all duration-300 hover:border-slate-200 hover:shadow-[0_8px_40px_rgba(0,0,0,0.08)] hover:-translate-y-1']) }}>
 
     {{-- Icon --}}
     <div class="mb-5 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-slate-50 text-slate-600 ring-1 ring-slate-100 transition-all duration-300 group-hover:bg-violet-50 group-hover:text-violet-600 group-hover:ring-violet-100">
