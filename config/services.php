@@ -31,4 +31,10 @@ return [
         'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
     ],
 
+    'garchi' => [
+        'key' => env('GARCHI_API_KEY'),
+        'space_uid' => env('GARCHI_SPACE_UID'),
+        'preview_token' => env('GARCHI_PREVIEW_TOKEN'),
+    ],
+
 ];

@@ -10,7 +10,7 @@ an existing one.
 
 ## Requirements
 
-- PHP 8.2+
+- PHP 8.4+
 - Composer
 - A free Garchi account — [sign up](https://garchi.co.uk)
 
@@ -33,6 +33,11 @@ GARCHI_SPACE_UID=your_space_uid
 ```
 
 Your API key is in the Garchi dashboard under Settings → API Keys.
+
+To preview drafts on a production site, also set `GARCHI_PREVIEW_TOKEN` (from
+Space Settings) and add `?preview_token=YOUR_TOKEN` to the page address. With no
+token set, production only shows published content. Other environments always show
+drafts.
 
 ```bash
 php artisan serve

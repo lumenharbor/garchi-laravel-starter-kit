@@ -2,40 +2,55 @@
 
 namespace App\Http\Controllers;
 
+use Exception;
+use GarchiCMS\Contracts\GarchiPage;
 use GarchiCMS\GarchiCMS;
 use Illuminate\Http\Request;
 
 class GarchiController extends Controller
 {
-    private $client;
-
-    private $previewToken = "";
-
-    public function __construct()
-    {
-        $this->client = new GarchiCMS(env("GARCHI_API_KEY"));
-        $this->previewToken = env("GARCHI_PREVIEW_TOKEN", "");
-    }
+    public function __construct(private GarchiCMS $client) {}
 
     public function index(Request $request, string $slug = '/')
     {
-        // Handle the request based on the slug
-        $mode = env("APP_ENV") == "production" ? 'live' : 'draft';
+        return view('garchi.index', [
+            'page' => $this->getPage($slug, $this->mode($request)),
+        ]);
+    }
 
-        if ($request->has('preview_token') && $request->preview_token == $this->previewToken) {
-            $mode = 'draft';
+    /**
+     * Production shows published content, unless the request has the preview token.
+     * Every other environment shows drafts.
+     */
+    private function mode(Request $request): string
+    {
+        if (! app()->isProduction()) {
+            return 'draft';
         }
 
-        $page = $this->client->headless->getPage([
-            'slug' => $slug === '' ? '/' : $slug,
-            'mode' => $mode,
-            'space_uid' => env("GARCHI_SPACE_UID")
-        ]);
+        $expected = config('services.garchi.preview_token');
+        $given = $request->query('preview_token');
 
-        abort_if(!$page, 404);
+        // A blank token never matches, so previews stay off until one is set.
+        $canPreview = is_string($expected) && $expected !== ''
+            && is_string($given) && hash_equals($expected, $given);
 
-        return view('garchi.index', [
-            'page' => $page
-        ]);
+        return $canPreview ? 'draft' : 'live';
+    }
+
+    private function getPage(string $slug, string $mode): GarchiPage
+    {
+        try {
+            return $this->client->headless->getPage([
+                'slug' => $slug,
+                'mode' => $mode,
+                'space_uid' => config('services.garchi.space_uid'),
+            ]);
+        } catch (Exception $e) {
+            // The SDK gives the HTTP status only in the exception message.
+            abort_if(str_contains($e->getMessage(), 'resulted in a `404 '), 404);
+
+            throw $e;
+        }
     }
 }

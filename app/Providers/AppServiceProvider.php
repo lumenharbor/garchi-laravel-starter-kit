@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use GarchiCMS\GarchiCMS;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -11,7 +12,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        $this->app->singleton(GarchiCMS::class, function () {
+            return new GarchiCMS((string) config('services.garchi.key'));
+        });
     }
 
     /**
