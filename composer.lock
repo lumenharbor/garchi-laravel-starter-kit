@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "780e9f2a2ac225a3f5e59281fc46bf38",
+    "content-hash": "140e3cfe5b0107d2bc08a2fde46ece1e",
     "packages": [
         {
             "name": "brick/math",
@@ -645,16 +645,16 @@
         },
         {
             "name": "garchicms/garchi-sdk-php",
-            "version": "v1.0.7",
+            "version": "v1.0.8",
             "source": {
                 "type": "git",
                 "url": "https://github.com/garchi040319/garchi-php-sdk.git",
-                "reference": "6e8ec7623e1dc1b4626dbcbcfbbb14d826d1e8cb"
+                "reference": "6093b472a17e33ff16939ac9d59b15a0cbb1db4f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/garchi040319/garchi-php-sdk/zipball/6e8ec7623e1dc1b4626dbcbcfbbb14d826d1e8cb",
-                "reference": "6e8ec7623e1dc1b4626dbcbcfbbb14d826d1e8cb",
+                "url": "https://api.github.com/repos/garchi040319/garchi-php-sdk/zipball/6093b472a17e33ff16939ac9d59b15a0cbb1db4f",
+                "reference": "6093b472a17e33ff16939ac9d59b15a0cbb1db4f",
                 "shasum": ""
             },
             "require": {
@@ -682,9 +682,9 @@
             "description": "A PHP SDK wrapper for the Garchi CMS API",
             "support": {
                 "issues": "https://github.com/garchi040319/garchi-php-sdk/issues",
-                "source": "https://github.com/garchi040319/garchi-php-sdk/tree/v1.0.7"
+                "source": "https://github.com/garchi040319/garchi-php-sdk/tree/v1.0.8"
             },
-            "time": "2026-12-25T00:54:48+00:00"
+            "time": "2026-12-26T01:11:47+00:00"
         },
         {
             "name": "graham-campbell/result-type",
